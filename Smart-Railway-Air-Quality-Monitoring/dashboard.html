@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Smart Railway Safety and Air Quality Monitoring</title>
+  <meta
+    name="description"
+    content="Interactive dashboard for the Smart Railway Safety and Air Quality Monitoring project."
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-shell">
+      <div class="loading-spinner"></div>
+      <h2>Smart Railway Safety and Air Quality Monitoring</h2>
+      <p>Starting the railway safety dashboard...</p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-shell">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">🚆</div>
+        <div>
+          <p class="eyebrow">Indian Railways</p>
+          <h1>Smart Railway Safety and Air Quality Monitoring</h1>
+        </div>
+      </div>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <p class="eyebrow">Live control dashboard</p>
+        <h2>Track safety, solar-powered camera intelligence, and air quality in one professional interface.</h2>
+        <p>
+          The dashboard now includes air quality, solar battery monitoring, AI camera status, hybrid sensor inputs,
+          track tampering alerts, GPS location, train arrival time, and fast emergency actions.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="container">
+        <div class="dashboard-summary reveal">
+          <div class="glass-card stat-chip">
+            <span>System Status</span>
+            <strong id="statusBadge">Safe</strong>
+          </div>
+          <div class="glass-card stat-chip">
+            <span>Risk Level</span>
+            <strong id="riskLevel">Low</strong>
+          </div>
+          <div class="glass-card stat-chip">
+            <span>Train Arrival</span>
+            <strong id="trainArrivalTime">--</strong>
+          </div>
+          <div class="glass-card stat-chip">
+            <span>Last Update</span>
+            <strong id="refreshTime">Just now</strong>
+          </div>
+        </div>
+
+        <div class="emergency-banner hidden" id="emergencyBanner">
+          <div>
+            <p class="eyebrow">Emergency Alert</p>
+            <h3 id="emergencyMessage">Emergency Alert Sent Successfully</h3>
+            <p id="actionMessage">Stop Train / Slow Down / Inspection Required</p>
+          </div>
+          <div class="siren-alert" id="sirenAlert">
+            <span class="siren-ring"></span>
+            <span class="siren-ring siren-ring--delay"></span>
+            <strong>Emergency Siren Active</strong>
+          </div>
+        </div>
+
+        <div class="glass-card reveal decision-panel">
+          <div class="decision-panel-top">
+            <div>
+              <p class="eyebrow">Accident Prevention Decision System</p>
+              <h3>Professional decision panel for railway safety operations</h3>
+              <p>
+                The system evaluates AQI, track damage, vehicle obstruction, obstacle status, public reports, and AI camera alerts to recommend the safest next action.
+              </p>
+            </div>
+            <div id="decisionBadge" class="decision-badge decision-badge--low">Low</div>
+          </div>
+
+          <div class="decision-grid">
+            <div class="decision-core">
+              <p class="eyebrow">Automatic risk level</p>
+              <h2 id="decisionRiskLevel">Low</h2>
+              <p id="decisionSummary">All monitored conditions are stable. Continue routine observation.</p>
+            </div>
+
+            <div class="decision-action">
+              <p class="eyebrow">Recommended action</p>
+              <h3 id="decisionAction">Monitor only</h3>
+              <p id="decisionGuidance">Continuous monitoring is sufficient at the current risk level.</p>
+            </div>
+
+            <div class="decision-factors">
+              <p class="eyebrow">Live decision inputs</p>
+              <ul id="decisionFactors"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid-main">
+          <div class="glass-card reveal aqi-card">
+            <div>
+              <p class="eyebrow">AQI Indicator</p>
+              <h3 id="aqiStatusLabel">Safe</h3>
+              <p id="aqiStatusText">Air quality is within safe limits.</p>
+            </div>
+            <div class="aqi-meter-wrap">
+              <div id="aqiMeter" class="aqi-meter">
+                <div class="aqi-meter-core">
+                  <span id="aqiValue">--</span>
+                  <small>Current AQI</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card reveal chart-card">
+            <div class="chart-header">
+              <div>
+                <p class="eyebrow">AQI Trend</p>
+                <h3>Air Quality Trend</h3>
+              </div>
+              <span>Last 8 updates</span>
+            </div>
+            <canvas id="aqiChart" width="760" height="260" aria-label="AQI trend chart"></canvas>
+          </div>
+        </div>
+
+        <div class="dashboard-grid-cards">
+          <article class="glass-card reveal safety-card">
+            <p class="eyebrow">Solar Battery</p>
+            <h3 id="batteryPercent">--%</h3>
+            <p id="chargingStatus">Solar charging status</p>
+            <span>Charging status and power stability</span>
+          </article>
+          <article class="glass-card reveal safety-card">
+            <p class="eyebrow">AI Camera Status</p>
+            <h3 id="cameraStatus">Live Monitoring</h3>
+            <p id="cameraDetections">Stone / Vehicle / Person / Animal detection updates here.</p>
+            <span>Camera and object classification</span>
+          </article>
+          <article class="glass-card reveal safety-card">
+            <p class="eyebrow">Obstacle Status</p>
+            <h3 id="obstacleStatus">Clear Track</h3>
+            <p id="obstacleDetails">Ultrasonic obstacle distance is being monitored.</p>
+            <span>Track obstruction monitoring</span>
+          </article>
+          <article class="glass-card reveal safety-card">
+            <p class="eyebrow">Detector Status</p>
+            <h3 id="detectorStatus">All systems normal</h3>
+            <p id="detectorDetails">Vibration, IR, crack, and overheating are active.</p>
+            <span>Hybrid track safety summary</span>
+          </article>
+          <article class="glass-card reveal safety-card">
+            <p class="eyebrow">Track Damage</p>
+            <h3 id="trackDamageStatus">No Damage</h3>
+            <p id="trackDamageDetails">Track crack and tampering detection update here.</p>
+            <span>Track integrity monitoring</span>
+          </article>
+          <article class="glass-card reveal safety-card">
+            <p class="eyebrow">GPS Location</p>
+            <h3 id="gpsLocation">--</h3>
+            <p id="gpsTime">Location and timestamp tracking</p>
+            <span>Emergency location details</span>
+          </article>
+        </div>
+
+        <div class="sensor-grid">
+          <article class="glass-card reveal sensor-card">
+            <p class="eyebrow">Temperature</p>
+            <h3 id="temperatureValue">-- °C</h3>
+            <span>Ambient temperature</span>
+          </article>
+          <article class="glass-card reveal sensor-card">
+            <p class="eyebrow">Humidity</p>
+            <h3 id="humidityValue">--%</h3>
+            <span>Humidity level</span>
+          </article>
+          <article class="glass-card reveal sensor-card">
+            <p class="eyebrow">Smoke</p>
+            <h3 id="smokeValue">Low</h3>
+            <span>Smoke indicator</span>
+          </article>
+          <article class="glass-card reveal sensor-card">
+            <p class="eyebrow">Dust</p>
+            <h3 id="dustValue">-- µg/m³</h3>
+            <span>Dust concentration</span>
+          </article>
+          <article class="glass-card reveal sensor-card">
+            <p class="eyebrow">CO2</p>
+            <h3 id="co2Value">-- ppm</h3>
+            <span>CO2 concentration</span>
+          </article>
+          <article class="glass-card reveal sensor-card">
+            <p class="eyebrow">Vibration</p>
+            <h3 id="vibrationValue">Normal</h3>
+            <span>Abnormal vibration monitoring</span>
+          </article>
+          <article class="glass-card reveal sensor-card">
+            <p class="eyebrow">Ultrasonic Distance</p>
+            <h3 id="ultrasonicValue">-- cm</h3>
+            <span>Obstacle distance</span>
+          </article>
+          <article class="glass-card reveal sensor-card">
+            <p class="eyebrow">IR Detection</p>
+            <h3 id="irValue">No object</h3>
+            <span>Person / animal detection</span>
+          </article>
+          <article class="glass-card reveal sensor-card">
+            <p class="eyebrow">Crack Sensor</p>
+            <h3 id="crackValue">No Crack</h3>
+            <span>Track crack detection</span>
+          </article>
+          <article class="glass-card reveal sensor-card">
+            <p class="eyebrow">Overheat Sensor</p>
+            <h3 id="overheatValue">Normal</h3>
+            <span>Overheating / fire risk</span>
+          </article>
+        </div>
+
+        <div class="public-report-layout">
+          <div class="glass-card reveal">
+            <p class="eyebrow">Public Emergency Track Reporting System</p>
+            <h3>Upload a real-time track report from the public or railway staff</h3>
+            <p>
+              Citizens, station staff, and field teams can upload a photo of track damage, vehicle obstruction,
+              stones, animals, or suspicious activity. The system captures location and timestamp, verifies the
+              report, and alerts the nearest rail station and the approaching train driver.
+            </p>
+
+            <form id="publicReportForm" class="public-report-form">
+              <label>
+                <span>Report type</span>
+                <select id="reportType">
+                  <option value="Track damage">Track damage</option>
+                  <option value="Vehicle stuck on track">Vehicle stuck on track</option>
+                  <option value="Stone/obstacle on track">Stone/obstacle on track</option>
+                  <option value="Animal/person on track">Animal/person on track</option>
+                  <option value="Suspicious activity">Suspicious activity</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Upload photo</span>
+                <input type="file" id="reportPhoto" accept="image/*" required />
+              </label>
+
+              <div class="report-summary-grid">
+                <div>
+                  <p class="eyebrow">GPS location</p>
+                  <strong id="captureLocation">Location not captured</strong>
+                </div>
+                <div>
+                  <p class="eyebrow">Date &amp; time</p>
+                  <strong id="captureTimestamp">Auto captured</strong>
+                </div>
+                <div>
+                  <p class="eyebrow">AI verification</p>
+                  <strong id="reportStatusSummary">AI verification pending</strong>
+                </div>
+              </div>
+
+              <div class="preview-strip">
+                <img id="reportPreview" class="report-preview hidden" alt="Uploaded report preview" />
+                <div>
+                  <p class="eyebrow">Quick actions</p>
+                  <div class="report-actions">
+                    <button type="button" id="captureLocationBtn" class="btn btn-secondary">Capture location</button>
+                    <button type="submit" class="btn btn-primary">Submit emergency report</button>
+                  </div>
+                </div>
+              </div>
+
+              <p id="reportMessage" class="form-message"></p>
+            </form>
+          </div>
+
+          <div class="glass-card reveal">
+            <p class="eyebrow">Dashboard public report card</p>
+            <div id="latestReportCard" class="latest-report-card"></div>
+            <div class="alert-panel">
+              <p class="eyebrow">Nearest station alert</p>
+              <p id="nearestStationAlert">Nearest railway station alert will appear here once a report is submitted.</p>
+            </div>
+            <div class="alert-panel">
+              <p class="eyebrow">Approaching train driver warning</p>
+              <p id="trainDriverAlert">Approaching train driver warning will appear here once a report is submitted.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="public-report-feed reveal">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Public report feed</p>
+              <h3>Recent reports from the public and field teams</h3>
+            </div>
+          </div>
+          <div id="publicReportFeed" class="report-feed-grid"></div>
+        </div>
+
+        <div class="glass-card reveal evidence-panel">
+          <div class="section-heading evidence-heading">
+            <div>
+              <p class="eyebrow">Black Box Evidence System</p>
+              <h3>Emergency evidence log for investigation and prevention</h3>
+              <p>This helps Indian Railways investigate incidents, verify the cause, and prevent future accidents through traceable proof and action logs.</p>
+            </div>
+            <button type="button" id="downloadEmergencyReportBtn" class="btn btn-primary">Download incident report</button>
+          </div>
+
+          <div class="evidence-summary-grid">
+            <div class="evidence-summary-card">
+              <p class="eyebrow">Stored incidents</p>
+              <h3 id="evidenceCount">0</h3>
+              <p>Emergency evidence records available for review.</p>
+            </div>
+            <div class="evidence-summary-card">
+              <p class="eyebrow">Latest risk</p>
+              <h3 id="evidenceLatestRisk">Low</h3>
+              <p>Most recent incident risk classification.</p>
+            </div>
+            <div class="evidence-summary-card">
+              <p class="eyebrow">Driver alert</p>
+              <h3 id="evidenceDriverStatus">Driver Alert Pending</h3>
+              <p>Latest action status sent to train operators.</p>
+            </div>
+          </div>
+
+          <div class="evidence-log-table-wrap">
+            <table class="evidence-log-table">
+              <thead>
+                <tr>
+                  <th>Incident ID</th>
+                  <th>Time</th>
+                  <th>Risk</th>
+                  <th>Location</th>
+                  <th>Status</th>
+                  <th>Proof</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="evidenceLogBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="glass-card reveal decision-explanation">
+          <p class="eyebrow">How this prevents railway accidents</p>
+          <h3>Preventive decision-making for live railway operations</h3>
+          <div class="explanation-grid">
+            <div class="explanation-tile">
+              <strong>Rapid risk detection</strong>
+              <p>Combines AQI and track camera analytics so early warning signs are visible before they become critical incidents.</p>
+            </div>
+            <div class="explanation-tile">
+              <strong>Faster response actions</strong>
+              <p>Automatically recommends the correct action, from monitoring to station alerting and emergency stop guidance.</p>
+            </div>
+            <div class="explanation-tile">
+              <strong>Clear communication</strong>
+              <p>Color-coded alerts and decision messages help control room staff, station teams, and train drivers act in sync.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-shell">
+      <div>
+        <p class="eyebrow">Railway safety console</p>
+        <h3>Smart Railway Safety and Air Quality Monitoring</h3>
+      </div>
+      <p>Designed for Indian Railways Safety Innovation | Smart Accident Prevention System</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

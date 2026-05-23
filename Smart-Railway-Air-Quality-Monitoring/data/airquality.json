@@ -1,0 +1,37 @@
+{
+  "timestamp": "2026-05-23T10:00:00+05:30",
+  "stations": [
+    {
+      "name": "New Delhi Junction",
+      "aqi": 78,
+      "temperature": 32,
+      "humidity": 55,
+      "smoke": "Low",
+      "trend": [58, 62, 66, 70, 72, 76, 78]
+    },
+    {
+      "name": "Mumbai Central",
+      "aqi": 84,
+      "temperature": 29,
+      "humidity": 62,
+      "smoke": "Moderate",
+      "trend": [60, 63, 67, 73, 79, 82, 84]
+    },
+    {
+      "name": "Chennai Egmore",
+      "aqi": 71,
+      "temperature": 31,
+      "humidity": 58,
+      "smoke": "Low",
+      "trend": [52, 55, 57, 64, 68, 70, 71]
+    },
+    {
+      "name": "Kolkata Sealdah",
+      "aqi": 88,
+      "temperature": 30,
+      "humidity": 64,
+      "smoke": "Moderate",
+      "trend": [65, 68, 72, 74, 80, 85, 88]
+    }
+  ]
+}

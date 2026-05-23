@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Railway Safety and Air Quality Monitoring</title>
+  <meta
+    name="description"
+    content="A campus-selection-ready railway safety and air quality monitoring project with solar AI camera, track detectors, and emergency alerts."
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-shell">
+      <div class="loading-spinner"></div>
+      <h2>Smart Railway Safety and Air Quality Monitoring</h2>
+      <p>Loading solar-powered AI safety intelligence...</p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-shell">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">🚆</div>
+        <div>
+          <p class="eyebrow">Indian Railways</p>
+          <h1>Smart Railway Safety and Air Quality Monitoring</h1>
+        </div>
+      </div>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section hero-section--safety">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Solar-Powered AI Camera and Track Detectors</p>
+          <h2>Safety and air quality intelligence for Indian Railways.</h2>
+          <p>
+            This upgraded project combines air quality monitoring, solar-powered AI camera surveillance, hybrid track safety sensors,
+            tampering detection, and a fast emergency alert workflow designed for interviews, demos, and future expansion.
+          </p>
+          <div class="hero-actions">
+            <a href="dashboard.html" class="btn btn-primary">Open Safety Dashboard</a>
+            <a href="about.html" class="btn btn-secondary">Explore Features</a>
+          </div>
+
+          <div class="hero-stats-grid">
+            <div class="stat-panel">
+              <span>Live station</span>
+              <strong id="heroStation">New Delhi Junction</strong>
+            </div>
+            <div class="stat-panel">
+              <span>Current AQI</span>
+              <strong id="heroAQI">--</strong>
+            </div>
+            <div class="stat-panel">
+              <span>Current time</span>
+              <strong id="heroClock">--</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-card glass-card">
+            <div class="status-badge">Live AI safety feed</div>
+            <div class="camera-preview">
+              <span>📡 AI Camera Feed</span>
+              <strong id="indexCamera">Live Monitoring</strong>
+            </div>
+            <div class="hero-summary-grid">
+              <div>
+                <span>Temperature</span>
+                <strong id="heroTemp">-- °C</strong>
+              </div>
+              <div>
+                <span>Humidity</span>
+                <strong id="heroHumidity">--%</strong>
+              </div>
+              <div>
+                <span>Smoke</span>
+                <strong id="heroSmoke">--</strong>
+              </div>
+            </div>
+            <div class="hero-summary-grid hero-summary-grid--compact">
+              <div>
+                <span>Battery</span>
+                <strong id="indexBattery">--%</strong>
+              </div>
+              <div>
+                <span>Risk Level</span>
+                <strong id="indexRisk">Low</strong>
+              </div>
+              <div>
+                <span>System Status</span>
+                <strong id="indexStatus">Safe</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">Campus-selection-ready features</p>
+            <h2>Expanded into a full railway safety and monitoring solution.</h2>
+          </div>
+          <p>
+            The project now demonstrates a realistic train safety workflow for placements by combining environmental monitoring, AI camera analytics,
+            track safety sensors, public emergency reporting, and immediate control-room alerting.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="glass-card reveal">
+            <p class="eyebrow">Air quality</p>
+            <h3>Railway air safety view</h3>
+            <p>Displays AQI, smoke, dust, CO2, temperature, humidity, and safe / warning / danger status in one simple panel.</p>
+          </article>
+          <article class="glass-card reveal">
+            <p class="eyebrow">AI camera</p>
+            <h3>Solar-powered camera intelligence</h3>
+            <p>Realtime monitoring, charging status, battery percentage, and detection of stone, vehicle, person, and animal on track.</p>
+          </article>
+          <article class="glass-card reveal">
+            <p class="eyebrow">Track safety</p>
+            <h3>Hybrid sensor response</h3>
+            <p>Vibration, ultrasonic, IR, crack, and overheating sensors help detect unsafe track conditions and tampering early.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block alt-bg">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">Live safety overview</p>
+            <h2>One place to understand air quality, track safety, and emergency readiness.</h2>
+          </div>
+          <p>
+            The homepage highlights the main safety indicators so the concept is easy to explain during interviews and demonstrations.
+          </p>
+        </div>
+
+        <div class="safety-overview-grid">
+          <article class="glass-card reveal safety-panel">
+            <p class="eyebrow">AQI status</p>
+            <h3 id="indexSafetyStatus">Safe</h3>
+            <p id="indexObstacle">Obstacle status will be updated here.</p>
+          </article>
+          <article class="glass-card reveal safety-panel">
+            <p class="eyebrow">Camera detection</p>
+            <h3 id="indexCameraDetection">Stone / Vehicle / Person / Animal</h3>
+            <p>AI camera classification updates continuously for safety review.</p>
+          </article>
+          <article class="glass-card reveal safety-panel">
+            <p class="eyebrow">Emergency control</p>
+            <h3>Control room, station, and driver alert</h3>
+            <p>Danger conditions trigger escalating action to station staff, control room, and train drivers.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="container railway-map-grid">
+        <div class="reveal">
+          <p class="eyebrow">Railway safety map</p>
+          <h2>Professional Indian Railways theme with route-level monitoring.</h2>
+          <p>
+            The safety map section keeps the railway theme strong and supports a clear presentation of the monitoring system.
+          </p>
+          <div class="map-badges">
+            <span>Solar Node</span>
+            <span>AI Camera</span>
+            <span>Track Sensor</span>
+            <span>Emergency Link</span>
+          </div>
+        </div>
+
+        <div class="railway-map-card glass-card reveal">
+          <div class="map-lines"></div>
+          <div class="map-station station-a">Delhi</div>
+          <div class="map-station station-b">Jaipur</div>
+          <div class="map-station station-c">Ahmedabad</div>
+          <div class="map-station station-d">Current Track</div>
+          <div class="train-animate"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-shell">
+      <div>
+        <p class="eyebrow">Smart Railway Safety Project</p>
+        <h3>Smart Railway Safety and Air Quality Monitoring</h3>
+      </div>
+      <p>Designed for Indian Railways Safety Innovation | Smart Accident Prevention System</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
